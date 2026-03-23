@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#e85d75">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Fit Tracker">
+  <title>Fit Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Fit Tracker</h1>
+  </header>
+
+  <nav class="nav" role="tablist">
+    <button class="nav-btn active" data-section="weight" role="tab" aria-selected="true">Weight</button>
+    <button class="nav-btn" data-section="water" role="tab" aria-selected="false">Water</button>
+    <button class="nav-btn" data-section="food" role="tab" aria-selected="false">Food</button>
+    <button class="nav-btn" data-section="exercise" role="tab" aria-selected="false">Exercise</button>
+    <button class="nav-btn" data-section="sleep" role="tab" aria-selected="false">Sleep</button>
+  </nav>
+
+  <main class="main">
+    <!-- Weight Section -->
+    <section id="weight" class="section active" role="tabpanel">
+      <h2><span class="section-icon">⚖️</span> Weight</h2>
+      <form class="add-form" id="weight-form">
+        <input type="number" step="0.1" name="value" placeholder="Weight (lbs)" required>
+        <input type="text" name="note" placeholder="Note (optional)">
+        <button type="submit">Add</button>
+      </form>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="today">Today</button>
+        <button class="filter-btn" data-filter="week">Week</button>
+        <button class="filter-btn" data-filter="all">All</button>
+      </div>
+      <ul class="entry-list" id="weight-list"></ul>
+    </section>
+
+    <!-- Water Section -->
+    <section id="water" class="section" role="tabpanel">
+      <h2><span class="section-icon">💧</span> Water</h2>
+      <form class="add-form" id="water-form">
+        <input type="number" name="amount" placeholder="Amount (oz)" required>
+        <button type="submit">Add</button>
+      </form>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="today">Today</button>
+        <button class="filter-btn" data-filter="week">Week</button>
+        <button class="filter-btn" data-filter="all">All</button>
+      </div>
+      <ul class="entry-list" id="water-list"></ul>
+    </section>
+
+    <!-- Food Section -->
+    <section id="food" class="section" role="tabpanel">
+      <h2><span class="section-icon">🍽️</span> Food</h2>
+      <form class="add-form" id="food-form">
+        <input type="text" name="meal" placeholder="Meal (e.g. Breakfast)">
+        <input type="text" name="items" placeholder="What you ate">
+        <input type="number" name="calories" placeholder="Calories">
+        <button type="submit">Add</button>
+      </form>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="today">Today</button>
+        <button class="filter-btn" data-filter="week">Week</button>
+        <button class="filter-btn" data-filter="all">All</button>
+      </div>
+      <ul class="entry-list" id="food-list"></ul>
+    </section>
+
+    <!-- Exercise Section -->
+    <section id="exercise" class="section" role="tabpanel">
+      <h2><span class="section-icon">🏃</span> Exercise</h2>
+      <form class="add-form" id="exercise-form">
+        <input type="text" name="type" placeholder="Type (e.g. Running)">
+        <input type="number" name="duration" placeholder="Duration (min)">
+        <input type="text" name="intensity" placeholder="Intensity (optional)">
+        <button type="submit">Add</button>
+      </form>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="today">Today</button>
+        <button class="filter-btn" data-filter="week">Week</button>
+        <button class="filter-btn" data-filter="all">All</button>
+      </div>
+      <ul class="entry-list" id="exercise-list"></ul>
+    </section>
+
+    <!-- Sleep Section -->
+    <section id="sleep" class="section" role="tabpanel">
+      <h2><span class="section-icon">😴</span> Sleep</h2>
+      <form class="add-form" id="sleep-form">
+        <input type="number" step="0.5" name="hours" placeholder="Hours slept" required>
+        <input type="number" min="1" max="5" name="quality" placeholder="Quality (1-5)">
+        <input type="text" name="bedTime" placeholder="Bed time (optional)">
+        <input type="text" name="wakeTime" placeholder="Wake time (optional)">
+        <button type="submit">Add</button>
+      </form>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="today">Today</button>
+        <button class="filter-btn" data-filter="week">Week</button>
+        <button class="filter-btn" data-filter="all">All</button>
+      </div>
+      <ul class="entry-list" id="sleep-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
